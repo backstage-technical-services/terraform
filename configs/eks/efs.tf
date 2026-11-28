@@ -4,9 +4,12 @@ module "data_efs" {
   name = "backstage-data"
   tags = local.default_tags
 
-  vpc_id                 = data.terraform_remote_state.base_infra.outputs.vpc.vpc_id
-  private_subnet_ids     = data.terraform_remote_state.base_infra.outputs.vpc.private_subnet_ids
-  node_security_group_id = module.node_group.security_group_id
+  vpc_id             = data.terraform_remote_state.base_infra.outputs.vpc.vpc_id
+  private_subnet_ids = data.terraform_remote_state.base_infra.outputs.vpc.private_subnet_ids
+  node_security_group_ids = [
+    module.node_group.security_group_id,
+    data.aws_security_group.node_group_standard_arm64.id,
+  ]
 
   access_points = [
     { directory = "/database/mariadb-10-4", uid = 999, gid = 999 },

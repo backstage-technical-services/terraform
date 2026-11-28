@@ -15,7 +15,7 @@ resource "aws_security_group" "default" {
     protocol        = "-1"
     from_port       = 0
     to_port         = 0
-    security_groups = [var.node_security_group_id]
+    security_groups = var.node_security_group_ids
   }
 
   egress {
@@ -23,7 +23,7 @@ resource "aws_security_group" "default" {
     protocol        = "-1"
     from_port       = 0
     to_port         = 0
-    security_groups = [var.node_security_group_id]
+    security_groups = var.node_security_group_ids
   }
 }
 
