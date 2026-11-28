@@ -33,7 +33,4 @@ module "node_group" {
   node_labels = {
     "bnjns.uk/owner" = "backstage"
   }
-  node_taints = {
-    "bnjns.uk/reserved-for" = "backstage"
-  }
 }
