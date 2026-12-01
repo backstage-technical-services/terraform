@@ -17,11 +17,11 @@ and enables the rest of the society to make changes without needing direct acces
 We make use of a pseudo-"[Terraservices][terraservices]" pattern to organise code into separate, independent
 configurations in the `configs` directory:
 
-- `databases`: The configuration for our databases (mariadb and postgres).
+- `base-infra`: The IAM roles GitHub Actions uses to push Docker images and run Terraform, and the bucket for plan
+  outputs.
 - `domains`: DNS configuration for the `bts-crew.com` and `bts-finance.co.uk` domains.
-- `k3s`: The configuration for our K3S node (VM).
-- `kubernetes`: Any global Kubernetes objects that do not have their own repo in the GitHub organisation.
-- `sites`: Any configuration (eg, SSM parameters for sensitive values) for our each of our sites.
+- `ecr-repositories`: The ECR repositories for our sites' Docker images.
+- `eks`: Resources our workloads on the EKS cluster need, such as the EFS volume for persistent data.
 
 [terraform]: https://www.terraform.io/
 [terraservices]: https://www.hashicorp.com/resources/evolving-infrastructure-terraform-opencredo

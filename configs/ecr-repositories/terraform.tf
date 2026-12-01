@@ -6,15 +6,11 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
-    random = {
-      source  = "hashicorp/random"
-      version = "~> 3.0"
-    }
   }
 
   backend "s3" {
     bucket       = "bnjns-terraform"
-    key          = "backstage/terraform/keycloak.tfstate"
+    key          = "backstage/terraform/ecr-repositories.tfstate"
     encrypt      = true
     region       = "eu-west-1"
     profile      = "backstage"
